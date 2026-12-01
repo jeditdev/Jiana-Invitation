@@ -716,16 +716,6 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     </div>
   </section>
 
-  <!-- 6. Godparents -->
-  <section class="sec" id="godparents">
-    <div class="rv">
-      <div class="flourish" aria-hidden="true"><svg><use href="#flower"/></svg></div>
-      <p class="eyebrow" style="margin-top:1rem">Her guiding lights</p>
-      <h2 class="script">Our Godparents</h2>
-      <div class="gp" id="gpList"></div>
-    </div>
-  </section>
-
   <!-- Greeting and contact -->
   <section class="sec greet" id="greet" hidden>
     <div class="rv">
@@ -770,6 +760,10 @@ const CONFIG = {
 
   // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
   photoPos: "50% 30%",
+  // BACKGROUND SONG: plays when the envelope is tapped. Put your song in the "audio" folder
+  // (next to this file) and write its file name here. Use "" to turn the music off.
+  music: "audio/song.mp3",
+  musicVolume: 0.5,                   // 0 (silent) to 1 (full)
 
   // Date and countdown (ISO time with the +08:00 Philippine offset)
   // To change the date: edit the date part (YYYY-MM-DD) below. The countdown and all cards follow it.
@@ -779,14 +773,14 @@ const CONFIG = {
   dateText: "",                       // leave empty to build it from dateISO
 
   // Holy Baptism
-  baptismTime: "10:00 AM",
+  baptismTime: "09:30 AM",
   churchName: "St. Augustine Parish",
   // >>> CHURCH ADDRESS: edit the line below. The Get Directions button uses the church name
   // plus this address, so add the street and city exactly as you would type it in Google Maps.
   churchAddress: "Santor, Tanauan City, Batangas",
   // OPTIONAL exact pin for the button. In Google Maps long-press the spot, copy the two numbers
   // (for example "14.0861,121.1493") and paste them here. Leave "" to search by name and address.
-  churchPin: "",
+  churchPin: "14.092079, 121.123532",
 
   // Reception
   receptionTime: "12:00 PM",
@@ -796,7 +790,7 @@ const CONFIG = {
   receptionPin: "14.056282,121.092946",   // exact pin for Dimaano Residence                   // same idea as churchPin; a pin is more reliable for a house address
 
   // Family and messages
-  parents: "Mr. & Mrs. Oruga",         // edit with the parents' names
+  parents: "Mr. & Mrs. Oruga",
   family: "The Oruga Family",
   inviteMessage: "With grateful hearts and endless love, we joyfully invite you to celebrate a very special milestone in our little princess's life. Join us as she celebrates her first birthday and receives the blessing of her Christening.",
   closingMessage: "Your presence will make our celebration even more meaningful. We can't wait to celebrate this special day with you!",
@@ -831,22 +825,6 @@ const CONFIG = {
     { name: "White",    hex: "#ffffff" }
   ],
 
-  // Godparents: add, remove or rename freely
-  godparents: [
-    { role: "Ninong", name: "TEST" },
-    { role: "Ninang", name: "TEST" },
-    { role: "Ninong", name: "TEST" },
-    { role: "Ninang", name: "TEST" },
-    { role: "Ninong", name: "TEST" },
-    { role: "Ninang", name: "TEST" }
-  ],
-
-  // PHOTO TIPS: use portrait photos about 800px wide, saved as JPG at medium quality (under about 150 KB each),
-  // then convert to data: URLs. Big photos make the page slow on mobile data.
-  // Each photo may also set pos: "x% y%" to move the crop, e.g. pos: "50% 15%" to keep a face at the top.
-  // Slideshow of the celebrant's pictures. Each photo needs "src" (a data: image) and an optional caption.
-  // The five entries below have an empty src, so the page shows pink TEST placeholders.
-  // Add, remove or reorder entries freely.
   galleryEyebrow: "Our little daisy",
   galleryTitle: "Sweet Moments",
   photoFocus: "50% 25%",              // default crop position for slideshow photos
@@ -905,7 +883,7 @@ const CONFIG = {
   $("heroNumber").textContent = C.heroNumber;
   $("babyName").textContent = C.babyName.replace(/\s+Oruga\s*$/i, "");
   $("heroSub").textContent = C.heroSubtitle;
-  $("occasion").textContent = C.birthdayLabel + " · " + C.occasion;
+  $("occasion").textContent = " 1ST " + C.occasion;
   $("inviteMsg").textContent = C.inviteMessage;
   $("parents").textContent = C.parents;
   $("dateTitle").textContent = dateText;
@@ -936,14 +914,6 @@ const CONFIG = {
     var i = document.createElement("i"); i.style.background = c.hex; i.setAttribute("role","img"); i.setAttribute("aria-label", c.name);
     var s = document.createElement("span"); s.textContent = c.name;
     d.appendChild(i); d.appendChild(s); $("swatches").appendChild(d);
-  });
-
-  // godparents
-  C.godparents.forEach(function(g){
-    var d = document.createElement("div"); d.className = "gp-item";
-    var r = document.createElement("small"); r.textContent = g.role;
-    var n = document.createElement("p"); n.textContent = g.name;
-    d.appendChild(r); d.appendChild(n); $("gpList").appendChild(d);
   });
 
   // add to calendar (Google Calendar link; works on phones and desktops)
@@ -1040,7 +1010,29 @@ const CONFIG = {
     env.classList.add("open");
     env.setAttribute("aria-label", "Invitation opening");
     setTimeout(finishOpen, reduce ? 150 : 2200);
+    startMusic();
   });
+
+  // background song: starts on the envelope tap (browsers only allow sound after a tap)
+  var audio = null, musicBtn = null;
+  function startMusic(){
+    if (!C.music || audio) return;
+    audio = new Audio(C.music);
+    audio.loop = true; audio.preload = "auto";
+    audio.volume = (typeof C.musicVolume === "number") ? C.musicVolume : 0.5;
+    musicBtn = document.createElement("button");
+    musicBtn.type = "button"; musicBtn.className = "music-btn"; musicBtn.hidden = true;
+    musicBtn.setAttribute("aria-label", "Pause music"); musicBtn.textContent = "\u266A";
+    document.body.appendChild(musicBtn);
+    function sync(){ var on = !audio.paused; musicBtn.classList.toggle("off", !on); musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
+    audio.addEventListener("play", sync); audio.addEventListener("pause", sync);
+    audio.addEventListener("error", function(){ musicBtn.hidden = true; });
+    musicBtn.addEventListener("click", function(){ if (audio.paused) { audio.play().catch(function(){}); } else { audio.pause(); } });
+    var p = audio.play();
+    if (p && p.then) p.then(function(){ musicBtn.hidden = false; sync(); }).catch(function(){ musicBtn.hidden = false; sync(); });
+    else musicBtn.hidden = false;
+    document.addEventListener("visibilitychange", function(){ if (document.hidden && !audio.paused) { audio.pause(); audio._auto = true; } else if (!document.hidden && audio._auto) { audio._auto = false; audio.play().catch(function(){}); } });
+  }
 
 
   // slideshow
@@ -1152,7 +1144,6 @@ const CONFIG = {
   tag(".card", side, .15);
   tag(".unit", "sa-pop", .12);
   tag(".sw", "sa-pop", .1);
-  tag(".gp-item", side, .1);
   tag(".gift-item", "sa-pop", .12);
   tag(".timeline li", side, .14);
   tag(".show", "sa-pop");
@@ -1472,5 +1463,10 @@ const CONFIG = {
 .trio figcaption{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.05rem}
 #coverTop{font-family:var(--head);font-weight:500}
 .ct2{font-family:var(--sans);font-weight:700;letter-spacing:.08em}
+.music-btn{position:fixed;right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom,0px));z-index:60;width:2.9rem;height:2.9rem;border-radius:50%;border:1.5px solid var(--gold);background:rgba(255,255,255,.92);color:var(--gold-deep);font:600 1.3rem/1 var(--sans);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(122,90,16,.25);-webkit-tap-highlight-color:transparent}
+.music-btn[hidden]{display:none}
+.music-btn.off{opacity:.75}
+.music-btn.off::after{content:"";position:absolute;width:62%;height:2px;background:var(--gold-deep);transform:rotate(-45deg);border-radius:2px}
+.music-btn:not(.off){animation:pulse 2.4s ease-in-out infinite}
 </style>
 </body></html>
