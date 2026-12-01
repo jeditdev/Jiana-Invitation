@@ -2,18 +2,18 @@
 
 /* Layout: one scrolling column (wider on large screens). The two event cards sit side by side from 760px up. */
 :root{
-  --blush:#fff0a6;
+  --blush:#ffe9a0;
   --blush-deep:#f7c935;
-  --ivory:#fffef6;
+  --ivory:#fffafc;
   --beige:#fbeed0;
   --gold:#e0a81f;
   --gold-deep:#7a5a10;
   --rose:#3a7d4b;
   --rose-deep:#2c6039;
-  --lav:#d6ecb4;
-  --mint:#bfe3c0;
-  --sky:#bfe0f5;
-  --peach:#ffd9a8;
+  --lav:#ffd6e5;
+  --mint:#ffe6ef;
+  --sky:#fff3bd;
+  --peach:#ffc9dc;
   --ink:#5a4744;
   --ink-soft:#6b5752;
   --pearl:#f3ece4;
@@ -123,7 +123,7 @@ a{color:inherit}
   box-shadow:0 18px 40px -22px rgba(143,111,51,.5);
 }
 .card::before{content:"";position:absolute;inset:6px;border:1px solid var(--blush-deep);border-radius:1.05rem;opacity:.7;pointer-events:none}
-#cardBaptism{background:linear-gradient(180deg,rgba(191,224,245,.65),var(--card) 62%)}
+#cardBaptism{background:linear-gradient(180deg,rgba(255,214,229,.7),var(--card) 62%)}
 #cardParty{background:linear-gradient(180deg,rgba(255,240,166,.8),var(--card) 62%)}
 .card .ico{width:3rem;height:3rem;margin:0 auto .5rem;display:block}
 .card h3{font-family:var(--script);font-size:2.3rem;font-weight:400;color:var(--rose);line-height:1.1}
@@ -446,7 +446,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .trio img{display:block;width:100%;height:100%;object-fit:cover}
 .trio figcaption{font-family:var(--sans);font-weight:500;font-size:1.05rem;line-height:1.4;letter-spacing:.02em;color:var(--rose);margin-top:.9rem}
 
-.cover{background:radial-gradient(34rem 26rem at 50% 46%,#f8f2e6 0,rgba(248,242,230,0) 72%),linear-gradient(180deg,#eee5d3,#f2eadb 50%,#ece2cf)}
+.cover{background:radial-gradient(34rem 26rem at 50% 46%,#fffafc 0,rgba(255,250,252,0) 72%),linear-gradient(180deg,#ffdce9,#fff0f5 50%,#ffe9a8)}
 .cvf{width:min(19rem,54vw);height:min(19rem,54vw)}.cvf.tr,.cvf.bl,.cvf.br{transform:none}.cvf,.cvs,symbol{overflow:visible}.cvs.t{top:-.3rem}
 .cvb{--c1:#f2b035;--c2:#d98a1f}
 #coverTop{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,4.6vw,1.7rem);letter-spacing:.02em;text-transform:none;color:#6b5a45;line-height:1.2;margin:0}
@@ -504,3 +504,4 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .music-btn.off{opacity:.75}
 .music-btn.off::after{content:"";position:absolute;width:62%;height:2px;background:var(--gold-deep);transform:rotate(-45deg);border-radius:2px}
 .music-btn:not(.off){animation:pulse 2.4s ease-in-out infinite}
+

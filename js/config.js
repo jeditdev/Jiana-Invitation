@@ -72,12 +72,12 @@ const CONFIG = {
 
   // Dress code
   dressTheme: "Sunday Best / Pastel Colors",
-  dressNote: "Soft pastels in our daisy colors would look lovely in our photos.",
+  dressNote: "Soft white, pink and yellow would look lovely in our photos.",
   dressColors: [
     { name: "Butter",   hex: "#fff0a6" },
-    { name: "Sage",     hex: "#bfe3c0" },
-    { name: "Sky Blue", hex: "#bfe0f5" },
-    { name: "Peach",    hex: "#ffd9a8" },
+    { name: "Blush",    hex: "#ffd6e5" },
+    { name: "Rose",     hex: "#f6a5c0" },
+    { name: "Cream",    hex: "#fff6dc" },
     { name: "White",    hex: "#ffffff" }
   ],
 
@@ -97,18 +97,18 @@ const CONFIG = {
 
   // Page colors
   colors: {
-    blush: "#fff0a6",        // butter yellow surfaces
+    blush: "#ffe9a0",        // soft yellow surfaces
     blushDeep: "#f7c935",    // daisy yellow
-    ivory: "#fffef6",        // page background
-    beige: "#fbeed0",
+    ivory: "#fffafc",        // page background (white with a hint of pink)
+    beige: "#fff0d8",
     gold: "#e0a81f",
     goldDeep: "#7a5a10",     // small gold text
     rose: "#3a7d4b",         // headings and buttons (daisy leaf green)
     roseDeep: "#2c6039",
-    lav: "#d6ecb4",          // soft lime
-    mint: "#bfe3c0",
-    sky: "#bfe0f5",
-    peach: "#ffd9a8",
+    lav: "#ffd6e5",          // soft pink
+    mint: "#ffe6ef",          // light pink
+    sky: "#fff3bd",          // light yellow
+    peach: "#ffc9dc",        // rose pink
     ink: "#5a4744"
   }
 };

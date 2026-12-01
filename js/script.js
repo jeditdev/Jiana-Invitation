@@ -99,11 +99,11 @@
 
   // butterflies
   var spots = [
-    { x:"8%",  y:"72%", s:"28px", d:"16s", l:"0s",   c1:"#f7c935", c2:"#e8832e" },
-    { x:"84%", y:"64%", s:"22px", d:"19s", l:"-5s",  c1:"#6cb4e4", c2:"#f7c935" },
-    { x:"70%", y:"88%", s:"32px", d:"22s", l:"-9s",  c1:"#6cb87a", c2:"#f7c935" },
+    { x:"8%",  y:"72%", s:"28px", d:"16s", l:"0s",   c1:"#f7c935", c2:"#f06a9a" },
+    { x:"84%", y:"64%", s:"22px", d:"19s", l:"-5s",  c1:"#ff8fb3", c2:"#f7c935" },
+    { x:"70%", y:"88%", s:"32px", d:"22s", l:"-9s",  c1:"#ffd45a", c2:"#f7c935" },
     { x:"22%", y:"92%", s:"20px", d:"18s", l:"-3s",  c1:"#f08fa8", c2:"#f7c935" },
-    { x:"46%", y:"80%", s:"24px", d:"24s", l:"-12s", c1:"#f5a26b", c2:"#fff0a6" }
+    { x:"46%", y:"80%", s:"24px", d:"24s", l:"-12s", c1:"#ff9fbd", c2:"#fff0a6" }
   ];
   spots.forEach(function(p){
     var b = document.createElement("div"); b.className = "bf";
@@ -181,7 +181,7 @@
   (function(){
     var photos = C.photos || [];
     if (!photos.length) { $("gallery").hidden = true; return; }
-    var hues = ["fff0a6", "d6ecb4", "bfe0f5", "ffd9a8", "bfe3c0"];
+    var hues = ["fff0a6", "ffd6e5", "ffe9a0", "ffc9dc", "fff3bd"];
     function placeholder(i){
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='%23" + hues[i % hues.length] + "'/>" +
         "<circle cx='200' cy='200' r='70' fill='%23fffbf6' opacity='.85'/><path d='M70 500c10-110 70-160 130-160s120 50 130 160z' fill='%23fffbf6' opacity='.85'/>" +
@@ -309,7 +309,7 @@
 
 (function(){
   var NS="http://www.w3.org/2000/svg";
-  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("viewBox","-20 -20 40 40"); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
+  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
   var img=document.querySelector(".hero .photo");
   if(img){ var w=document.createElement("div"); w.className="photo-wrap"; img.parentNode.insertBefore(w,img); w.appendChild(img);
     ["a","b","c","d","e"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
@@ -342,7 +342,7 @@
 
   /* extra photo section, placed right after Sweet Moments */
   function ph(i){
-    var hues = ["ffd9a8", "bfe3c0", "bfe0f5"];
+    var hues = ["ffd6e5", "fff0a6", "ffc9dc"];
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='#" + hues[i % 3] + "'/><circle cx='150' cy='160' r='52' fill='#fffbf6' opacity='.85'/><path d='M50 400c8-90 55-130 100-130s92 40 100 130z' fill='#fffbf6' opacity='.85'/><text x='150' y='365' text-anchor='middle' font-family='Georgia,serif' font-size='20' letter-spacing='4' fill='#8f6f33'>TEST PHOTO</text></svg>";
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
@@ -469,3 +469,4 @@
   var seal = document.querySelector(".env-seal");
   if (seal) seal.innerHTML = s;
 })();
+
