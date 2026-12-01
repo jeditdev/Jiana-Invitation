@@ -388,11 +388,8 @@
 
   /* ---- shared drawings: realistic daisy, olive leaves ---- */
   var pet = "", i;
-  for (i = 0; i < 14; i++) pet += '<ellipse cx="0" cy="-11.4" rx="3.5" ry="8.4" transform="rotate(' + f(i * 25.7 + 7) + ')" fill="#eee6d2" stroke="#e0d6bc" stroke-width=".35"/>';
-  for (i = 0; i < 14; i++) pet += '<ellipse cx="0" cy="-11.4" rx="3.4" ry="8.4" transform="rotate(' + f(i * 25.7) + ')" fill="url(#pg)" stroke="#e4dac2" stroke-width=".4"/>';
-  var ctr = '<circle r="5.7" fill="url(#cg)" stroke="#c9820f" stroke-width=".4"/>';
-  for (i = 0; i < 9; i++) ctr += '<circle cx="' + f(3.2 * Math.cos(i * 40 * R)) + '" cy="' + f(3.2 * Math.sin(i * 40 * R)) + '" r=".55" fill="#c27a0a" opacity=".6"/>';
-  ctr += '<circle cx="-1.6" cy="-1.8" r="1.4" fill="#fff0a0" opacity=".7"/>';
+  for (i = 0; i < 5; i++) pet += '<ellipse cx="0" cy="-9.5" rx="6.2" ry="8" transform="rotate(' + (i * 72) + ')" fill="url(#pg)" stroke="#ecd9a8" stroke-width=".6"/>';
+  var ctr = '<circle r="5" fill="url(#cg)" stroke="#e0a81f" stroke-width=".5"/><circle cx="-1.5" cy="-1.6" r="1.3" fill="#fff3b0" opacity=".8"/>';
 
   var e = sprig(62, 64, -140, 62, 6) + sprig(98, 64, -40, 62, -6) + sprig(80, 62, -90, 44, 4);
   [[58, 60, -165, .8, "lf2"], [102, 60, -15, .8, "lf3"], [66, 66, -125, .7, "lf3"], [94, 66, -55, .7, "lf2"]].forEach(function(l){ e += lf(l[0], l[1], l[2], l[3], l[4]); });
@@ -464,9 +461,32 @@
     s += '</g>';
   });
   s += '<g class="fb">';
-  for (var p = 0; p < 16; p++) s += '<g transform="rotate(' + (p * 22.5) + ')"><ellipse class="pt" style="--i:' + p + '" cx="0" cy="-17" rx="4.6" ry="12.5" fill="#fff" stroke="#e8dcc0" stroke-width=".6"/></g>';
-  s += '<circle class="ctr" r="7.2" fill="#f7c935" stroke="#d99a14" stroke-width=".7"/><circle class="ctr" cx="-2" cy="-2" r="2" fill="#fff3b0" opacity=".85"/></g></g></svg>';
+  for (var p = 0; p < 5; p++) s += '<g transform="rotate(' + (p * 72) + ')"><ellipse class="pt" style="--i:' + (p * 3) + '" cx="0" cy="-14" rx="10" ry="12.5" fill="#fffaf0" stroke="#ecd9a8" stroke-width=".8"/></g>';
+  s += '<circle class="ctr" r="8" fill="#f7c935" stroke="#e0a81f" stroke-width=".7"/><circle class="ctr" cx="-2" cy="-2" r="2" fill="#fff3b0" opacity=".85"/></g></g></svg>';
   var seal = document.querySelector(".env-seal");
   if (seal) seal.innerHTML = s;
 })();
 
+
+/* ---- soft pastel balls (like the cake topper) ---- */
+(function(){
+  function cluster(host, cls, balls){
+    var d = document.createElement("div"); d.className = "balls " + cls; d.setAttribute("aria-hidden", "true");
+    balls.forEach(function(b, i){
+      var e = document.createElement("i"); e.className = "ball " + b[0];
+      e.style.setProperty("--s", b[1] + "rem"); e.style.setProperty("--x", b[2] + "%"); e.style.setProperty("--y", b[3] + "%");
+      e.style.setProperty("--t", (6 + i * 1.3) + "s"); e.style.setProperty("--dl", "-" + (i * 1.1) + "s");
+      d.appendChild(e);
+    });
+    host.appendChild(d);
+  }
+  var hero = document.getElementById("hero"), closing = document.querySelector("#closing .rv");
+  if (hero) {
+    cluster(hero, "hl", [["yl", 3.4, 8, 12], ["pk", 2.6, 52, 46], ["cr", 2, 30, 66], ["pk", 1.3, 4, 62]]);
+    cluster(hero, "hr", [["pk", 3, 40, 4], ["yl", 2.1, 14, 52], ["cr", 1.5, 70, 56]]);
+  }
+  if (closing) {
+    cluster(closing, "cl", [["pk", 3.2, 6, 20], ["yl", 2.4, 46, 48], ["cr", 1.8, 24, 70]]);
+    cluster(closing, "cr2", [["yl", 3.2, 40, 16], ["pk", 2.3, 8, 50], ["cr", 1.6, 62, 62]]);
+  }
+})();

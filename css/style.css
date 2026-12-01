@@ -56,8 +56,8 @@ a{color:inherit}
 .flourish::before,.flourish::after{content:"";height:1px;width:min(5rem,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
 .flourish::after{transform:scaleX(-1)}
 .flourish svg{width:1.6rem;height:1.6rem}
-.fl-petal{fill:#fff;stroke:#e3c670;stroke-width:.55}
-.fl-core{fill:#f7c935;stroke:#d99a14;stroke-width:.6}
+.fl-petal{fill:#fffaf0;stroke:#ecd9a8;stroke-width:.6}
+.fl-core{fill:#f7c935;stroke:#e0a81f;stroke-width:.6}
 
 /* floating butterflies */
 .flutter{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -362,7 +362,7 @@ p{text-wrap:pretty}
 #coverTop{margin-top:0}
 
 /* ===== Daisy theme ===== */
-:root{--daisy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23fff' stroke='%23e3c670' stroke-width='.6'%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(30)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(60)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(90)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(120)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(150)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(180)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(210)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(240)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(270)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(300)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(330)'/%3E%3C/g%3E%3Ccircle r='4.8' fill='%23f7c935' stroke='%23d99a14' stroke-width='.6'/%3E%3Ccircle cx='-1.4' cy='-1.4' r='1.3' fill='%23fff3b0' opacity='.8'/%3E%3C/svg%3E");--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cg id='d'%3E%3Cg fill='%23fff' stroke='%23e3c670' stroke-width='.8'%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(30)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(60)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(90)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(120)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(150)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(180)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(210)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(240)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(270)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(300)'/%3E%3Cellipse cx='0' cy='-11' rx='2.9' ry='8' transform='rotate(330)'/%3E%3C/g%3E%3Ccircle r='4.8' fill='%23f7c935'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='.55'%3E%3Cuse href='%23d' transform='translate(36 34) scale(.62)'/%3E%3Cuse href='%23d' transform='translate(106 100) scale(.46)'/%3E%3C/g%3E%3Cg fill='%23bfe3c0' opacity='.7'%3E%3Ccircle cx='100' cy='30' r='2.2'/%3E%3Ccircle cx='30' cy='104' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+:root{--daisy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23fffaf0' stroke='%23ecd9a8' stroke-width='.7'%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4.9' fill='%23f7c935' stroke='%23e0a81f' stroke-width='.6'/%3E%3Ccircle cx='-1.4' cy='-1.5' r='1.3' fill='%23fff3b0' opacity='.85'/%3E%3C/svg%3E");--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cg id='d'%3E%3Cg fill='%23fffaf0' stroke='%23ecd9a8' stroke-width='.7'%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9.5' rx='6.2' ry='8' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4.9' fill='%23f7c935' stroke='%23e0a81f' stroke-width='.6'/%3E%3Ccircle cx='-1.4' cy='-1.5' r='1.3' fill='%23fff3b0' opacity='.85'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='.7'%3E%3Cuse href='%23d' transform='translate(36 34) scale(.6)'/%3E%3Cuse href='%23d' transform='translate(108 100) scale(.45)'/%3E%3C/g%3E%3Cg fill='%23ff9fbd' opacity='.55'%3E%3Ccircle cx='100' cy='30' r='2.4'/%3E%3Ccircle cx='30' cy='104' r='2.2'/%3E%3Ccircle cx='70' cy='70' r='1.8'/%3E%3Ccircle cx='8' cy='60' r='1.6'/%3E%3Ccircle cx='128' cy='62' r='1.6'/%3E%3Ccircle cx='64' cy='8' r='1.6'/%3E%3C/g%3E%3C/svg%3E")}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--pat) 0 0/140px 140px;opacity:.6}
 @keyframes spin{to{rotate:360deg}}
 .sec+.sec::before{display:none}
@@ -505,3 +505,19 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .music-btn.off::after{content:"";position:absolute;width:62%;height:2px;background:var(--gold-deep);transform:rotate(-45deg);border-radius:2px}
 .music-btn:not(.off){animation:pulse 2.4s ease-in-out infinite}
 
+
+/* ===== Cake-style decorations: soft pastel balls ===== */
+.balls{position:absolute;pointer-events:none;z-index:-1}
+.ball{position:absolute;border-radius:50%;width:var(--s);height:var(--s);left:var(--x);top:var(--y);
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 9%,transparent 10%),radial-gradient(circle at 36% 32%,var(--b1),var(--b2));
+  box-shadow:inset -.25rem -.35rem .7rem rgba(120,60,40,.1),0 .7rem 1rem -.5rem rgba(200,90,130,.4);
+  animation:ballFloat var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
+.ball.pk{--b1:#ffd3e1;--b2:#f7a3c0}
+.ball.yl{--b1:#ffe99a;--b2:#f5c22c}
+.ball.cr{--b1:#fffdf6;--b2:#f2e8d2}
+@keyframes ballFloat{from{transform:translateY(0)}to{transform:translateY(-.55rem)}}
+.balls.hl{left:-1.4rem;bottom:2.5rem;width:9rem;height:9rem}
+.balls.hr{right:-1.2rem;top:9rem;width:7rem;height:8rem}
+.balls.cl{left:-1.4rem;bottom:.5rem;width:9rem;height:8rem}
+.balls.cr2{right:-1.4rem;bottom:1rem;width:9rem;height:8rem}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}}
