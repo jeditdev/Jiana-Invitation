@@ -443,8 +443,6 @@
     dv.innerHTML = '<i></i><svg width="14" height="13" viewBox="0 0 12 11"><path d="M6 10.5C1 6.5 0 4.5 0 3a3 3 0 0 1 6-.5A3 3 0 0 1 12 3c0 1.5-1 3.5-6 7.5z" fill="#d9a63a"/></svg><i></i>';
     top.parentNode.insertBefore(dv, top.nextSibling);
   }
-  var t = document.getElementById("coverTitle");
-  if (t) t.innerHTML = '<span class="ct1">Our Little Blessing</span><span class="ct2">Birthday &amp; Christening</span>';
 
   /* ---- envelope: one big daisy that blooms petal by petal, then ripples; leaves sway; baby's breath twinkles ---- */
   function q(t, p0, c1, p1){ return (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * c1 + t * t * p1; }
