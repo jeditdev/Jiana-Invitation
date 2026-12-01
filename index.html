@@ -6,7 +6,7 @@
 <meta property="og:title" content="Jiana Isobel's 1st Birthday & Christening">
 <meta property="og:description" content="Join us on December 27, 2026 as Jiana Isobel celebrates her first birthday and receives God's blessing.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one scrolling column (wider on large screens). The two event cards sit side by side from 760px up. */
 :root{
@@ -26,9 +26,10 @@
   --ink-soft:#6b5752;
   --pearl:#f3ece4;
   --card:#fffdf9;
-  --script:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --script:"Dancing Script","Segoe Script","Brush Script MT",cursive;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Nunito","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -51,7 +52,7 @@ body::before{
 main{position:relative;z-index:1;max-width:44rem;margin:0 auto}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance}
-.script{font-family:var(--script);font-weight:400;line-height:1.1;color:var(--rose)}
+.script{font-family:var(--script);font-weight:600;line-height:1.1;color:var(--rose)}
 .eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
 .serif{font-family:var(--serif)}
 a{color:inherit}
@@ -90,11 +91,11 @@ a{color:inherit}
 .wing .f{fill:#fff;stroke:var(--gold);stroke-width:.9}
 .wing .f2{fill:var(--blush);stroke:var(--gold);stroke-width:.9}
 .halo{fill:none;stroke:var(--gold);stroke-width:2.2}
-.kicker{font-size:clamp(2rem,9vw,2.9rem)}
+.kicker{font-size:clamp(2rem,9vw,2.9rem);line-height:1.3;margin-top:.4rem;position:relative;z-index:1}
 .one{font-family:var(--serif);font-weight:600;font-size:clamp(4.2rem,22vw,7.5rem);letter-spacing:.14em;padding-left:.14em;line-height:1;color:var(--rose);margin-top:.1rem;
   background:linear-gradient(100deg,var(--rose) 0%,var(--gold) 50%,#8f6fd1 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .one{background-image:linear-gradient(100deg,#3f9a56 0%,#e0a81f 50%,#e8832e 100%)}
-.baby{font-size:clamp(3rem,15vw,5.6rem);margin-top:.2rem}
+.baby{font-family:"Dancing Script","Segoe Script",cursive;font-weight:600;font-size:clamp(2.8rem,13vw,5rem);margin-top:.2rem;line-height:1.15}
 .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,4.4vw,1.45rem);max-width:26rem;margin:1.1rem auto 0;color:var(--ink-soft)}
 .photo{display:block;margin-inline:auto;margin-top:.6rem;width:min(11rem,48vw);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--ivory);box-shadow:0 0 0 1.5px var(--gold),0 14px 34px rgba(143,111,51,.2);margin-bottom:1rem}
 .btn{
@@ -414,7 +415,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .message .rv::after{bottom:-1.7rem;right:-1.3rem;width:3.4rem;height:3.4rem}
 .closing .rv::before{top:-1.7rem;right:-1.3rem}
 .closing .rv::after{bottom:-1.7rem;left:-1.3rem;width:3.4rem;height:3.4rem}
-.photo-wrap{position:relative;display:block;width:min(12.5rem,54vw);margin:.6rem auto 1rem}
+.photo-wrap{position:relative;display:block;width:min(12.5rem,54vw);margin:.6rem auto 2.2rem}
 .photo-wrap .photo{margin:0;width:100%}
 .pf{position:absolute;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(122,90,16,.25));animation:spin var(--t,40s) linear infinite}
 .pf-a{top:-1.3rem;left:-1.3rem;width:3.2rem;--t:36s}
@@ -677,14 +678,6 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     </div>
   </section>
 
-  <!-- Program -->
-  <section class="sec" id="program">
-    <div class="rv">
-      <p class="eyebrow" id="progEyebrow"></p>
-      <h2 class="script" id="progTitle"></h2>
-      <ol class="timeline" id="timeline"></ol>
-    </div>
-  </section>
 
   <!-- 4. Countdown -->
   <section class="sec" id="countdown">
@@ -808,16 +801,6 @@ const CONFIG = {
   inviteMessage: "With grateful hearts and endless love, we joyfully invite you to celebrate a very special milestone in our little princess's life. Join us as she celebrates her first birthday and receives the blessing of her Christening.",
   closingMessage: "Your presence will make our celebration even more meaningful. We can't wait to celebrate this special day with you!",
 
-  // Program: edit times and titles freely. Remove the whole list ([]) to hide the section.
-  programEyebrow: "How the day goes",
-  programTitle: "Program",
-  program: [
-    { time: "10:00 AM", title: "Christening",           note: "St. Augustine Parish. Please arrive by 9:30." },
-    { time: "12:00 PM", title: "Lunch and Reception",   note: "Dimaano Residence" },
-    { time: "1:30 PM",  title: "Games and Program",     note: "" },
-    { time: "2:30 PM",  title: "Cake and Blessing",     note: "" }
-  ],
-
   // Gift guide: set giftMessage to "" to hide the section. Add { label, value } rows for GCash, bank, etc.
   giftEyebrow: "A little note",
   giftTitle: "Gift Guide",
@@ -920,7 +903,7 @@ const CONFIG = {
   document.title = C.pageTitle || (C.babyName.replace(/^Baby\s+/i, "") + "'s Invitation");
   $("heroKicker").textContent = C.heroKicker;
   $("heroNumber").textContent = C.heroNumber;
-  $("babyName").textContent = C.babyName;
+  $("babyName").textContent = C.babyName.replace(/\s+Oruga\s*$/i, "");
   $("heroSub").textContent = C.heroSubtitle;
   $("occasion").textContent = C.birthdayLabel + " · " + C.occasion;
   $("inviteMsg").textContent = C.inviteMessage;
@@ -973,23 +956,6 @@ const CONFIG = {
       "&dates=" + g(when) + "/" + g(end) +
       "&details=" + encodeURIComponent(details) +
       "&location=" + encodeURIComponent(C.churchName + ", " + C.churchAddress);
-  })();
-
-  // program
-  (function(){
-    var list = C.program || [];
-    if (!list.length) { $("program").hidden = true; return; }
-    $("progEyebrow").textContent = C.programEyebrow || "";
-    $("progTitle").textContent = C.programTitle || "Program";
-    list.forEach(function(it){
-      var li = document.createElement("li");
-      var t = document.createElement("div"); t.className = "tl-time"; t.textContent = it.time;
-      var b = document.createElement("div"); b.className = "tl-body";
-      var h = document.createElement("p"); h.className = "tl-title"; h.textContent = it.title;
-      b.appendChild(h);
-      if (it.note) { var n = document.createElement("p"); n.className = "tl-note"; n.textContent = it.note; b.appendChild(n); }
-      li.appendChild(t); li.appendChild(b); $("timeline").appendChild(li);
-    });
   })();
 
   // gift guide
@@ -1046,7 +1012,7 @@ const CONFIG = {
     pt.style.setProperty("--sw", (pi % 2 ? 40 : -40) + "px");
     $("flutter").appendChild(pt);
   }
-  ["gallery", "details", "program", "countdown", "dress"].forEach(function(id){
+  ["gallery", "details", "countdown", "dress"].forEach(function(id){
     var rv = document.querySelector("#" + id + " .rv"); if (!rv) return;
     var g = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     g.setAttribute("class", "garland"); g.setAttribute("viewBox", "0 0 300 30"); g.setAttribute("aria-hidden", "true");
@@ -1274,7 +1240,7 @@ const CONFIG = {
 .trio figure{margin:0;min-width:0}
 .trio .pic{aspect-ratio:3/4;border-radius:999px 999px 1rem 1rem;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--blush-deep),0 14px 24px -16px rgba(122,90,16,.55)}
 .trio img{display:block;width:100%;height:100%;object-fit:cover}
-.trio figcaption{font-family:var(--script);font-size:1.4rem;line-height:1.2;color:var(--rose);margin-top:.9rem}
+.trio figcaption{font-family:var(--sans);font-weight:500;font-size:1.05rem;line-height:1.4;letter-spacing:.02em;color:var(--rose);margin-top:.9rem}
 </style>
 
 <script>
@@ -1286,9 +1252,9 @@ const CONFIG = {
     eyebrow: "Our little girl",
     title: "Baby Pictures",
     photos: [
-      { src: "", caption: "Pic 1" },   // <-- change picture + name of photo 1
-      { src: "", caption: "Pic 2" },   // <-- photo 2
-      { src: "", caption: "Pic 3" }    // <-- photo 3
+      { src: "image/Pic1.png", caption: "Me and my rainbow bestie 🧸" },   // <-- change picture + name of photo 1
+      { src: "image/Pic2.png", caption: "Wait, I'm turning ONE?!" },   // <-- photo 2
+      { src: "image/Pic3.png", caption: "Little Daisy, big smile 🌼" }    // <-- photo 3
     ]
   };
 
@@ -1333,7 +1299,7 @@ const CONFIG = {
 
 
 <!-- ===== Cover v4: reference style (beige, realistic daisies, baby's breath) ===== -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap">
+
 <style>
 .cover{background:radial-gradient(34rem 26rem at 50% 46%,#f8f2e6 0,rgba(248,242,230,0) 72%),linear-gradient(180deg,#eee5d3,#f2eadb 50%,#ece2cf)}
 .cvf{width:min(19rem,54vw);height:min(19rem,54vw)}.cvf.tr,.cvf.bl,.cvf.br{transform:none}.cvf,.cvs,symbol{overflow:visible}.cvs.t{top:-.3rem}
@@ -1481,4 +1447,30 @@ const CONFIG = {
 })();
 </script>
 
+<style id="fontsys">
+/* FONT SYSTEM (4 fonts): Playfair Display = headings, Dancing Script = names/accents, Lora = invitation text, Nunito = labels & small text */
+.script{font-family:var(--head);font-weight:600;line-height:1.2}
+.script.kicker,.script.baby,#cardName,.script.family,.cover-hint,.ct1{font-family:"Dancing Script",cursive;font-weight:600}
+.script.kicker{font-size:clamp(1.9rem,8vw,2.6rem)}
+.sec h2{font-size:clamp(2rem,8.5vw,2.8rem);letter-spacing:.01em}
+.one{font-family:var(--head);font-weight:700}
+.eyebrow,.cover-title,.contact small,.btn,.unit span{font-family:var(--sans);font-weight:600}
+.hero .sub{font-size:clamp(1.05rem,4vw,1.25rem);line-height:1.6}
+.message p.lead,.closing p.msg{font-size:clamp(1.1rem,4.4vw,1.35rem);line-height:1.7}
+.parents .names{font-size:1.25rem}
+.card h3{font-family:var(--head);font-size:1.7rem;font-weight:600}
+.card dd{font-size:1.1rem;line-height:1.5}
+.unit b{font-family:var(--head);font-size:clamp(1.7rem,8vw,2.4rem)}
+.count-done{font-family:var(--head);font-size:1.7rem}
+.dress .theme{font-size:1.3rem}
+.gp-item p{font-size:1.1rem}
+.gift-item p{font-size:1.1rem}
+.plain{font-size:clamp(1.05rem,4.2vw,1.25rem)}
+.contact{font-size:1.1rem}
+.tl-title{font-size:1.2rem}
+.show-cap{font-family:var(--serif);font-style:italic;font-size:1.25rem;font-weight:500}
+.trio figcaption{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.05rem}
+#coverTop{font-family:var(--head);font-weight:500}
+.ct2{font-family:var(--sans);font-weight:700;letter-spacing:.08em}
+</style>
 </body></html>
