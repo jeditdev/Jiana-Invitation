@@ -193,11 +193,11 @@
     }
     var track = $("showTrack"), dots = $("showDots"), cap = $("showCap");
     var slides = [], dotEls = [], cur = 0, timer = null;
+    var moveQueue = [], isMoving = false;
     photos.forEach(function(p, i){
       var s = document.createElement("div"); s.className = "show-slide"; s.setAttribute("aria-hidden", "true");
       var im = document.createElement("img");
       im.alt = p.caption || (C.babyName + " photo " + (i + 1)); im.decoding = "async";
-      if (i > 0) im.loading = "lazy";
       im.src = p.src || placeholder(i);
       im.style.objectPosition = p.pos || C.photoFocus || "50% 25%";
       s.appendChild(im); track.appendChild(s); slides.push(s);
@@ -206,33 +206,87 @@
       dots.appendChild(d); dotEls.push(d);
     });
     function show(n){
-      cur = (n + slides.length) % slides.length;
-      slides.forEach(function(s, i){ s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", i === cur ? "false" : "true"); });
-      dotEls.forEach(function(d, i){ if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      // Keep one authoritative index; every rendered position is derived from it.
+      cur = Math.max(0, Math.min(slides.length - 1, n));
+      track.style.transform = "translate3d(" + (-100 * cur) + "%, 0, 0)";
+      slides.forEach(function(s, i){ s.setAttribute("aria-hidden", i === cur ? "false" : "true"); });
+      dotEls.forEach(function(d, i){
+        if (i === cur) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
       cap.textContent = photos[cur].caption || "";
+      $("showPrev").disabled = (cur === 0);
+      $("showNext").disabled = (cur === slides.length - 1);
     }
+    function moveOneStep(delta){
+      var next = cur + delta;
+      if (next < 0 || next >= slides.length) return;
+      if (isMoving) {
+        // Preserve every button press during the slide animation instead of
+        // retargeting an in-flight transition (which can look like a skipped photo).
+        moveQueue.push(delta);
+        return;
+      }
+      isMoving = true;
+      show(next);
+    }
+    track.addEventListener("transitionend", function(e){
+      if (e.target !== track || e.propertyName !== "transform") return;
+      isMoving = false;
+      while (moveQueue.length) {
+        var delta = moveQueue.shift();
+        var next = cur + delta;
+        if (next >= 0 && next < slides.length) {
+          moveOneStep(delta);
+          break;
+        }
+      }
+    });
+    var auto = true, seen = false, inView = false;
     function stop(){ if (timer) { clearInterval(timer); timer = null; } }
     function start(){
       stop();
-      if (reduce || !C.slideSeconds || slides.length < 2) return;
-      timer = setInterval(function(){ if (!document.hidden) show(cur + 1); }, C.slideSeconds * 1000);
+      if (!auto || !inView || reduce || !C.slideSeconds || slides.length < 2) return;
+      timer = setInterval(function(){ if (document.hidden) return; if (cur >= slides.length - 1) { stop(); return; } show(cur + 1); }, C.slideSeconds * 1000);
     }
-    function go(n, manual){ show(n); if (manual) start(); }
-    $("showPrev").addEventListener("click", function(){ go(cur - 1, true); });
-    $("showNext").addEventListener("click", function(){ go(cur + 1, true); });
+    // any click, tap, swipe or key press = the guest is in control: auto-play stops for good
+    function manualStop(){ auto = false; stop(); }
+    function go(n, manual){
+      if (manual) manualStop();
+      moveQueue = [];
+      isMoving = false;
+      show(n);
+    }
+    // Queue rapid presses so each click is shown in sequence, one photo at a time.
+    $("showPrev").addEventListener("click", function(){ manualStop(); moveOneStep(-1); });
+    $("showNext").addEventListener("click", function(){ manualStop(); moveOneStep(1); });
+    // stop auto-play the instant a finger/mouse touches the slideshow (before the click lands),
+    // otherwise the timer can advance a photo between "press" and "click" and make it look like one was skipped
+    $("show").addEventListener("pointerdown", manualStop, true);
+    $("show").addEventListener("touchstart", manualStop, { capture: true, passive: true });
     var frame = $("showFrame"), x0 = null;
-    frame.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; stop(); }, { passive: true });
-    frame.addEventListener("touchend", function(e){
-      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); }
-      x0 = null; start();
+    frame.addEventListener("touchstart", function(e){
+      // a tap on the arrow buttons is a click, never a swipe
+      x0 = (e.target.closest && e.target.closest(".show-nav")) ? null : e.touches[0].clientX;
     }, { passive: true });
-    frame.addEventListener("mouseenter", stop);
-    frame.addEventListener("mouseleave", start);
+    frame.addEventListener("touchend", function(e){
+      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { manualStop(); show(cur + (dx < 0 ? 1 : -1)); } }
+      x0 = null;
+    }, { passive: true });
+    frame.addEventListener("touchcancel", function(){ x0 = null; }, { passive: true });
     $("show").addEventListener("keydown", function(e){
       if (e.key === "ArrowLeft") go(cur - 1, true); else if (e.key === "ArrowRight") go(cur + 1, true);
     });
     if (slides.length < 2) { $("showPrev").hidden = true; $("showNext").hidden = true; dots.hidden = true; }
-    show(0); start();
+    show(0);
+    // auto-play only runs while the slideshow is on screen, always beginning at photo 1
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(es){
+        inView = es[0].isIntersecting;
+        if (inView) seen = true;
+        start();
+      }, { threshold: 0.5 }).observe($("show"));
+    }
   })();
 
   // scroll reveal (starts visible; only content below the fold is softened until it arrives)

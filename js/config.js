@@ -9,21 +9,16 @@ const CONFIG = {
   birthdayLabel: "1st Birthday",
   occasion: "Birthday & Christening",
   heroSubtitle: "Join us as we celebrate her first birthday and receive God's blessing through her Christening.",
-  // Baby photo shown under the angel wings. This is a TEST image (a pink placeholder).
-  // To use a real photo, replace the whole value below with your photo as a data: image,
-  // or set it to "" to hide the photo. (Photos from other websites are blocked by the page.)
   photo: "image/Jiana.jpg",
 
   // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
   photoPos: "58% 43%",
   photoZoom: 160,                     // zoom of the hero photo in % (100 = whole width). Original file is NOT cropped.
-  // BACKGROUND SONG: plays when the envelope is tapped. Put your song in the "audio" folder
-  // (next to this file) and write its file name here. Use "" to turn the music off.
+
   music: "audio/song.mp3",
   musicVolume: 0.5,                   // 0 (silent) to 1 (full)
 
-  // Date and countdown (ISO time with the +08:00 Philippine offset)
-  // To change the date: edit the date part (YYYY-MM-DD) below. The countdown and all cards follow it.
+
   dateISO: "2026-12-27T10:00:00+08:00",
   durationHours: 5,                   // length of the calendar event (10:00 AM to 3:00 PM)
   timeZone: "Asia/Manila",
@@ -32,17 +27,12 @@ const CONFIG = {
   // Holy Baptism
   baptismTime: "09:30 AM",
   churchName: "St. Augustine Parish",
-  // >>> CHURCH ADDRESS: edit the line below. The Get Directions button uses the church name
-  // plus this address, so add the street and city exactly as you would type it in Google Maps.
   churchAddress: "Santor, Tanauan City, Batangas",
-  // OPTIONAL exact pin for the button. In Google Maps long-press the spot, copy the two numbers
-  // (for example "14.0861,121.1493") and paste them here. Leave "" to search by name and address.
   churchPin: "14.092079, 121.123532",
 
   // Reception
   receptionTime: "12:00 PM",
   receptionVenue: "Dimaano Residence",
-  // >>> RECEPTION ADDRESS: edit the line below with the house street, barangay and city.
   receptionAddress: "Sitio Bulalacao Balele Tanauan City, Batangas",
   receptionPin: "14.056282,121.092946",   // exact pin for Dimaano Residence                   // same idea as churchPin; a pin is more reliable for a house address
 
@@ -60,8 +50,6 @@ const CONFIG = {
     // { label: "GCash", value: "09XX XXX XXXX" }
   ],
 
-  // Greeting and contact: the section appears only when a link or a number is filled in.
-  // greetingLink: a Messenger link such as "https://m.me/yourpage" or any https link.
   greetEyebrow: "Questions or well wishes",
   greetTitle: "Send a Greeting",
   greetMessage: "Can't be with us? Leave a birthday greeting, or message us if you need directions.",
@@ -90,7 +78,7 @@ const CONFIG = {
     // src = your photo (data: image). "" shows a TEST placeholder.
     // caption = the name shown under the picture. Change the text between the quotes.
     { src: "image/NB.jpg", caption: "Newborn" },
-    { src: "image/3M.jpg", caption: "3 months" },
+    { src: "image/3Ms.jpg", caption: "3 months" },
     { src: "image/6M.jpg", caption: "6 months" },
     { src: "image/9M.jpg", caption: "9 months" },
     { src: "image/1Y.jpg", caption: "One year" }
