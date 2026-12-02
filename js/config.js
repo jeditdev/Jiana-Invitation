@@ -14,8 +14,10 @@ const CONFIG = {
   // or set it to "" to hide the photo. (Photos from other websites are blocked by the page.)
   photo: "image/Jiana.jpg",
 
-  // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
-  photoPos: "50% 30%",
+  // Where the face sits in the round hero photo: "x% y%". The photo zooms in around this point.
+  photoPos: "50% 45%",
+  // How much to zoom into the photo: 1 = whole photo, 1.5 = closer, 2 = very close.
+  photoZoom: 1.7,
   // BACKGROUND SONG: plays when the envelope is tapped. Put your song in the "audio" folder
   // (next to this file) and write its file name here. Use "" to turn the music off.
   music: "audio/song.mp3",

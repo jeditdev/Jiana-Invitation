@@ -33,9 +33,14 @@
   $("dressNote").textContent = C.dressNote;
 
   if (C.photo) {
-    var img = document.createElement("img");
-    img.className = "photo"; img.alt = C.babyName; img.src = C.photo; img.decoding = "async"; if (C.photoPos) img.style.objectPosition = C.photoPos;
-    $("heroArt").appendChild(img);
+    var frame = document.createElement("div"), img = document.createElement("img");
+    frame.className = "photo";
+    img.alt = C.babyName; img.src = C.photo; img.decoding = "async";
+    var pos = C.photoPos || "50% 40%";
+    img.style.objectPosition = pos; img.style.transformOrigin = pos;
+    img.style.transform = "scale(" + (C.photoZoom > 0 ? C.photoZoom : 1) + ")";
+    frame.appendChild(img);
+    $("heroArt").appendChild(frame);
   }
 
   function fillCard(id, o){
@@ -309,7 +314,7 @@
 
 (function(){
   var NS="http://www.w3.org/2000/svg";
-  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
+  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("viewBox","0 0 40 40"); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
   var img=document.querySelector(".hero .photo");
   if(img){ var w=document.createElement("div"); w.className="photo-wrap"; img.parentNode.insertBefore(w,img); w.appendChild(img);
     ["a","b","c","d","e"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
