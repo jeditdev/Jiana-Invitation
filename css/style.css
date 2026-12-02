@@ -2865,3 +2865,46 @@ symbol {
 .show-dots button {
   touch-action: manipulation
 }
+
+/* Final slideshow track rules: one horizontal row, one full-width photo per step. */
+.show-frame {
+  overflow: hidden;
+}
+
+.show-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform .45s cubic-bezier(.3, .7, .2, 1);
+  will-change: transform;
+}
+
+.show-track .show-slide {
+  position: relative;
+  inset: auto;
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.show-track .show-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.show-nav:disabled {
+  opacity: .35;
+  cursor: default;
+  pointer-events: none;
+}

@@ -19,8 +19,8 @@ const CONFIG = {
   musicVolume: 0.5,                   // 0 (silent) to 1 (full)
 
 
-  dateISO: "2026-12-27T10:00:00+08:00",
-  durationHours: 5,                   // length of the calendar event (10:00 AM to 3:00 PM)
+  dateISO: "2026-12-27T09:30:00+08:00",
+  durationHours: 5,                   // calendar event runs from 9:30 AM to 2:30 PM
   timeZone: "Asia/Manila",
   dateText: "",                       // leave empty to build it from dateISO
 

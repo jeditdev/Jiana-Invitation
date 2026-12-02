@@ -182,111 +182,207 @@
   $("galEyebrow").textContent = C.galleryEyebrow;
   $("galTitle").textContent = C.galleryTitle;
   (function(){
-    var photos = C.photos || [];
+    var photos = Array.isArray(C.photos) ? C.photos : [];
     if (!photos.length) { $("gallery").hidden = true; return; }
+
     var hues = ["fff0a6", "ffd6e5", "ffe9a0", "ffc9dc", "fff3bd"];
     function placeholder(i){
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='%23" + hues[i % hues.length] + "'/>" +
         "<circle cx='200' cy='200' r='70' fill='%23fffbf6' opacity='.85'/><path d='M70 500c10-110 70-160 130-160s120 50 130 160z' fill='%23fffbf6' opacity='.85'/>" +
         "<text x='200' y='455' text-anchor='middle' font-family='Georgia,serif' font-size='26' letter-spacing='6' fill='%238f6f33'>TEST PHOTO " + (i + 1) + "</text></svg>";
-      return "data:image/svg+xml;utf8," + svg.replace(/#/g, "%23").replace(/%2323/g, "%23");
+      return "data:image/svg+xml;utf8," + svg;
     }
+
     var track = $("showTrack"), dots = $("showDots"), cap = $("showCap");
     var slides = [], dotEls = [], cur = 0, timer = null;
-    var moveQueue = [], isMoving = false;
+    var moveQueue = [], isMoving = false, auto = true, inView = false;
+    var prev = $("showPrev"), next = $("showNext"), frame = $("showFrame");
+
     photos.forEach(function(p, i){
-      var s = document.createElement("div"); s.className = "show-slide"; s.setAttribute("aria-hidden", "true");
+      var slide = document.createElement("div");
+      slide.className = "show-slide";
+      slide.setAttribute("aria-hidden", "true");
       var im = document.createElement("img");
-      im.alt = p.caption || (C.babyName + " photo " + (i + 1)); im.decoding = "async";
+      im.alt = p.caption || (C.babyName + " photo " + (i + 1));
+      im.decoding = "async";
+      im.loading = i === 0 ? "eager" : "lazy";
       im.src = p.src || placeholder(i);
       im.style.objectPosition = p.pos || C.photoFocus || "50% 25%";
-      s.appendChild(im); track.appendChild(s); slides.push(s);
-      var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show photo " + (i + 1));
-      d.addEventListener("click", function(){ go(i, true); });
-      dots.appendChild(d); dotEls.push(d);
+      slide.appendChild(im);
+      track.appendChild(slide);
+      slides.push(slide);
+
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show photo " + (i + 1));
+      dot.addEventListener("click", function(){ go(i, true); });
+      dots.appendChild(dot);
+      dotEls.push(dot);
     });
-    function show(n){
-      // Keep one authoritative index; every rendered position is derived from it.
-      cur = Math.max(0, Math.min(slides.length - 1, n));
+
+    // A duplicate of photo 1 makes the automatic last-to-first transition seamless.
+    var firstClone = slides[0].cloneNode(true);
+    firstClone.setAttribute("aria-hidden", "true");
+    firstClone.setAttribute("data-clone", "true");
+    track.appendChild(firstClone);
+    var renderedSlides = slides.concat([firstClone]);
+
+    function render(n){
+      cur = Math.max(0, Math.min(photos.length, n));
+      track.style.transition = "";
       track.style.transform = "translate3d(" + (-100 * cur) + "%, 0, 0)";
-      slides.forEach(function(s, i){ s.setAttribute("aria-hidden", i === cur ? "false" : "true"); });
-      dotEls.forEach(function(d, i){
-        if (i === cur) d.setAttribute("aria-current", "true");
-        else d.removeAttribute("aria-current");
+      renderedSlides.forEach(function(slide, i){
+        slide.setAttribute("aria-hidden", i === cur ? "false" : "true");
       });
-      cap.textContent = photos[cur].caption || "";
-      $("showPrev").disabled = (cur === 0);
-      $("showNext").disabled = (cur === slides.length - 1);
+      var activeDot = cur === photos.length ? 0 : cur;
+      dotEls.forEach(function(dot, i){
+        if (i === activeDot) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      cap.textContent = photos[activeDot].caption || "";
+      prev.disabled = cur === 0;
+      next.disabled = cur >= photos.length - 1;
     }
-    function moveOneStep(delta){
-      var next = cur + delta;
-      if (next < 0 || next >= slides.length) return;
+
+    function show(n){
+      cur = Math.max(0, Math.min(photos.length, n));
+      track.style.transition = "";
+      // Restore the CSS transition after a previous no-animation reset.
+      track.style.transform = "translate3d(" + (-100 * cur) + "%, 0, 0)";
+      renderedSlides.forEach(function(slide, i){
+        slide.setAttribute("aria-hidden", i === cur ? "false" : "true");
+      });
+      var activeDot = cur === photos.length ? 0 : cur;
+      dotEls.forEach(function(dot, i){
+        if (i === activeDot) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      cap.textContent = photos[activeDot].caption || "";
+      prev.disabled = cur === 0;
+      next.disabled = cur >= photos.length - 1;
+    }
+
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function manualStop(){ auto = false; stop(); }
+
+    function moveOneStep(delta, isAuto){
+      var target = cur + delta;
+      if (isAuto && delta > 0 && cur === photos.length - 1) target = photos.length;
+      if (target < 0 || target > photos.length) return;
       if (isMoving) {
-        // Preserve every button press during the slide animation instead of
-        // retargeting an in-flight transition (which can look like a skipped photo).
-        moveQueue.push(delta);
+        if (!isAuto) moveQueue.push(delta);
         return;
       }
       isMoving = true;
-      show(next);
+      show(target);
     }
+
+    function resetAfterClone(){
+      // Jump from the duplicate first image to the real first image without animation.
+      track.style.transition = "none";
+      cur = 0;
+      track.style.transform = "translate3d(0, 0, 0)";
+      renderedSlides.forEach(function(slide, i){
+        slide.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+      });
+      dotEls.forEach(function(dot, i){
+        if (i === 0) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      cap.textContent = photos[0].caption || "";
+      prev.disabled = true;
+      next.disabled = false;
+      // Force the browser to apply transition:none before restoring the transition.
+      void track.offsetWidth;
+      track.style.transition = "";
+    }
+
     track.addEventListener("transitionend", function(e){
       if (e.target !== track || e.propertyName !== "transform") return;
+      if (cur === photos.length) resetAfterClone();
       isMoving = false;
+
       while (moveQueue.length) {
         var delta = moveQueue.shift();
-        var next = cur + delta;
-        if (next >= 0 && next < slides.length) {
-          moveOneStep(delta);
+        var target = cur + delta;
+        if (target >= 0 && target < photos.length) {
+          moveOneStep(delta, false);
           break;
         }
       }
     });
-    var auto = true, seen = false, inView = false;
-    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
-    function start(){
-      stop();
-      if (!auto || !inView || reduce || !C.slideSeconds || slides.length < 2) return;
-      timer = setInterval(function(){ if (document.hidden) return; if (cur >= slides.length - 1) { stop(); return; } show(cur + 1); }, C.slideSeconds * 1000);
-    }
-    // any click, tap, swipe or key press = the guest is in control: auto-play stops for good
-    function manualStop(){ auto = false; stop(); }
+
     function go(n, manual){
       if (manual) manualStop();
       moveQueue = [];
-      isMoving = false;
-      show(n);
+      if (isMoving) {
+        // Direct dot/key/swipe navigation intentionally takes priority over queued clicks.
+        track.style.transition = "none";
+        isMoving = false;
+        void track.offsetWidth;
+        track.style.transition = "";
+      }
+      show(Math.max(0, Math.min(photos.length - 1, n)));
     }
-    // Queue rapid presses so each click is shown in sequence, one photo at a time.
-    $("showPrev").addEventListener("click", function(){ manualStop(); moveOneStep(-1); });
-    $("showNext").addEventListener("click", function(){ manualStop(); moveOneStep(1); });
-    // stop auto-play the instant a finger/mouse touches the slideshow (before the click lands),
-    // otherwise the timer can advance a photo between "press" and "click" and make it look like one was skipped
+
+    prev.addEventListener("click", function(){ manualStop(); moveOneStep(-1, false); });
+    next.addEventListener("click", function(){ manualStop(); moveOneStep(1, false); });
+
+    // Manual interaction pauses autoplay so the visitor stays in control.
     $("show").addEventListener("pointerdown", manualStop, true);
-    $("show").addEventListener("touchstart", manualStop, { capture: true, passive: true });
-    var frame = $("showFrame"), x0 = null;
+    var x0 = null;
     frame.addEventListener("touchstart", function(e){
-      // a tap on the arrow buttons is a click, never a swipe
       x0 = (e.target.closest && e.target.closest(".show-nav")) ? null : e.touches[0].clientX;
     }, { passive: true });
     frame.addEventListener("touchend", function(e){
-      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { manualStop(); show(cur + (dx < 0 ? 1 : -1)); } }
+      if (x0 !== null) {
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) {
+          manualStop();
+          go(cur + (dx < 0 ? 1 : -1), false);
+        }
+      }
       x0 = null;
     }, { passive: true });
     frame.addEventListener("touchcancel", function(){ x0 = null; }, { passive: true });
     $("show").addEventListener("keydown", function(e){
-      if (e.key === "ArrowLeft") go(cur - 1, true); else if (e.key === "ArrowRight") go(cur + 1, true);
+      if (e.key === "ArrowLeft") go(cur - 1, true);
+      else if (e.key === "ArrowRight") go(cur + 1, true);
     });
-    if (slides.length < 2) { $("showPrev").hidden = true; $("showNext").hidden = true; dots.hidden = true; }
-    show(0);
-    // auto-play only runs while the slideshow is on screen, always beginning at photo 1
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){
-        inView = es[0].isIntersecting;
-        if (inView) seen = true;
-        start();
-      }, { threshold: 0.5 }).observe($("show"));
+
+    function start(){
+      stop();
+      var seconds = Number(C.slideSeconds);
+      if (!auto || !inView || reduce || !Number.isFinite(seconds) || seconds <= 0 || photos.length < 2) return;
+      timer = setInterval(function(){
+        if (document.hidden || isMoving) return;
+        moveOneStep(1, true);
+      }, seconds * 1000);
     }
+
+    if (photos.length < 2) {
+      prev.hidden = true;
+      next.hidden = true;
+      dots.hidden = true;
+    }
+
+    render(0);
+    if ("IntersectionObserver" in window) {
+      var galleryObserver = new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if (inView) start();
+        else stop();
+      }, { threshold: 0.5 });
+      galleryObserver.observe($("show"));
+    } else {
+      inView = true;
+      start();
+    }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) stop();
+      else start();
+    });
   })();
 
   // scroll reveal (starts visible; only content below the fold is softened until it arrives)
