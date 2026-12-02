@@ -33,23 +33,12 @@
   $("dressNote").textContent = C.dressNote;
 
   if (C.photo) {
-<<<<<<< HEAD
     var img = document.createElement("div");
     img.className = "photo"; img.setAttribute("role","img"); img.setAttribute("aria-label", C.babyName);
     img.style.backgroundImage = 'url("' + C.photo + '")';
     img.style.backgroundSize = (C.photoZoom || 100) + "% auto";
     img.style.backgroundPosition = C.photoPos || "50% 30%";
     $("heroArt").appendChild(img);
-=======
-    var frame = document.createElement("div"), img = document.createElement("img");
-    frame.className = "photo";
-    img.alt = C.babyName; img.src = C.photo; img.decoding = "async";
-    var pos = C.photoPos || "50% 40%";
-    img.style.objectPosition = pos; img.style.transformOrigin = pos;
-    img.style.transform = "scale(" + (C.photoZoom > 0 ? C.photoZoom : 1) + ")";
-    frame.appendChild(img);
-    $("heroArt").appendChild(frame);
->>>>>>> bfda6b18eae6f96d9db8b7ea02abffe3a83267c4
   }
 
   function fillCard(id, o){
@@ -323,7 +312,7 @@
 
 (function(){
   var NS="http://www.w3.org/2000/svg";
-  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("viewBox","0 0 40 40"); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
+  function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
   var img=document.querySelector(".hero .photo");
   if(img){ var w=document.createElement("div"); w.className="photo-wrap"; img.parentNode.insertBefore(w,img); w.appendChild(img);
     ["a","b","c","d"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
