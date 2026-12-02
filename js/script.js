@@ -33,8 +33,11 @@
   $("dressNote").textContent = C.dressNote;
 
   if (C.photo) {
-    var img = document.createElement("img");
-    img.className = "photo"; img.alt = C.babyName; img.src = C.photo; img.decoding = "async"; if (C.photoPos) img.style.objectPosition = C.photoPos;
+    var img = document.createElement("div");
+    img.className = "photo"; img.setAttribute("role","img"); img.setAttribute("aria-label", C.babyName);
+    img.style.backgroundImage = 'url("' + C.photo + '")';
+    img.style.backgroundSize = (C.photoZoom || 100) + "% auto";
+    img.style.backgroundPosition = C.photoPos || "50% 30%";
     $("heroArt").appendChild(img);
   }
 
@@ -312,7 +315,7 @@
   function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
   var img=document.querySelector(".hero .photo");
   if(img){ var w=document.createElement("div"); w.className="photo-wrap"; img.parentNode.insertBefore(w,img); w.appendChild(img);
-    ["a","b","c","d","e"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
+    ["a","b","c","d"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
   var fl=document.getElementById("flutter");
   if(fl && !fl.hidden && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){
     for(var i=0;i<7;i++){ var d=flower("fd");
@@ -330,9 +333,9 @@
     eyebrow: "Our little girl",
     title: "Baby Pictures",
     photos: [
-      { src: "image/Pic1.png", caption: "Me and my rainbow bestie 🧸" },   // <-- change picture + name of photo 1
+      { src: "image/Pic3.png", caption: "Me and my rainbow bestie 🧸" },   // <-- change picture + name of photo 1
       { src: "image/Pic2.png", caption: "Wait, I'm turning ONE?!" },   // <-- photo 2
-      { src: "image/Pic3.png", caption: "Little Daisy, big smile 🌼" }    // <-- photo 3
+      { src: "image/Pic1.png", caption: "Little Daisy, big smile 🌼" }    // <-- photo 3
     ]
   };
 
@@ -443,8 +446,6 @@
     dv.innerHTML = '<i></i><svg width="14" height="13" viewBox="0 0 12 11"><path d="M6 10.5C1 6.5 0 4.5 0 3a3 3 0 0 1 6-.5A3 3 0 0 1 12 3c0 1.5-1 3.5-6 7.5z" fill="#d9a63a"/></svg><i></i>';
     top.parentNode.insertBefore(dv, top.nextSibling);
   }
-  var t = document.getElementById("coverTitle");
-  if (t) t.innerHTML = '<span class="ct1">Our Little Blessing</span><span class="ct2">Birthday &amp; Christening</span>';
 
   /* ---- envelope: one big daisy that blooms petal by petal, then ripples; leaves sway; baby's breath twinkles ---- */
   function q(t, p0, c1, p1){ return (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * c1 + t * t * p1; }

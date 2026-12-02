@@ -2,7 +2,7 @@ const CONFIG = {
   // Baby and occasion
   babyName: "Baby Jiana Isobel Oruga",
   pageTitle: "Jiana Isobel's 1st Birthday & Christening",   // browser tab title
-  coverTop: "You're Invited",          // small line above the envelope
+  coverTop: "You're Invited!",          // small line above the envelope
   coverHint: "Tap to Open",   // line under the envelope
   heroKicker: "Our Little Daisy is Turning",
   heroNumber: "ONE",
@@ -12,10 +12,11 @@ const CONFIG = {
   // Baby photo shown under the angel wings. This is a TEST image (a pink placeholder).
   // To use a real photo, replace the whole value below with your photo as a data: image,
   // or set it to "" to hide the photo. (Photos from other websites are blocked by the page.)
-  photo: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fde9ec'/%3E%3Cstop offset='1' stop-color='%23e9b7bf'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23g)'/%3E%3Ccircle cx='200' cy='168' r='62' fill='%23fffbf6' opacity='.85'/%3E%3Cpath d='M82 400c8-92 62-132 118-132s110 40 118 132z' fill='%23fffbf6' opacity='.85'/%3E%3Ctext x='200' y='352' text-anchor='middle' font-family='Georgia,serif' font-size='26' letter-spacing='6' fill='%238f6f33'%3ETEST PHOTO%3C/text%3E%3C/svg%3E",
+  photo: "image/1Y.jpg",
 
   // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
-  photoPos: "50% 30%",
+  photoPos: "53% 34%",
+  photoZoom: 210,                     // zoom of the hero photo in % (100 = whole width). Original file is NOT cropped.
   // BACKGROUND SONG: plays when the envelope is tapped. Put your song in the "audio" folder
   // (next to this file) and write its file name here. Use "" to turn the music off.
   music: "audio/song.mp3",
@@ -88,11 +89,11 @@ const CONFIG = {
   photos: [
     // src = your photo (data: image). "" shows a TEST placeholder.
     // caption = the name shown under the picture. Change the text between the quotes.
-    { src: "", caption: "Newborn" },
-    { src: "", caption: "3 months" },
-    { src: "", caption: "6 months" },
-    { src: "", caption: "9 months" },
-    { src: "", caption: "One year" }
+    { src: "image/NB.jpg", caption: "Newborn" },
+    { src: "image/3M.jpg", caption: "3 months" },
+    { src: "image/6M.jpg", caption: "6 months" },
+    { src: "image/9M.jpg", caption: "9 months" },
+    { src: "image/1Y.jpg", caption: "One year" }
   ],
 
   // Page colors
