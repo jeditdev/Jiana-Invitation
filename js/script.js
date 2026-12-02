@@ -315,7 +315,7 @@
   function flower(cls){ var s=document.createElementNS(NS,"svg"); s.setAttribute("class",cls); s.setAttribute("aria-hidden","true"); s.innerHTML='<use href="#flower"/>'; return s; }
   var img=document.querySelector(".hero .photo");
   if(img){ var w=document.createElement("div"); w.className="photo-wrap"; img.parentNode.insertBefore(w,img); w.appendChild(img);
-    ["a","b","c","d"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
+    ["a","b","c","d","e"].forEach(function(k){ w.appendChild(flower("pf pf-"+k)); }); }
   var fl=document.getElementById("flutter");
   if(fl && !fl.hidden && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){
     for(var i=0;i<7;i++){ var d=flower("fd");
