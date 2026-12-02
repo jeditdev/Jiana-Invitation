@@ -12,7 +12,7 @@ const CONFIG = {
   // Baby photo shown under the angel wings. This is a TEST image (a pink placeholder).
   // To use a real photo, replace the whole value below with your photo as a data: image,
   // or set it to "" to hide the photo. (Photos from other websites are blocked by the page.)
-  photo: "image/1Y.jpg",
+  photo: "image/Jiana.jpg",
 
   // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
   photoPos: "53% 34%",
