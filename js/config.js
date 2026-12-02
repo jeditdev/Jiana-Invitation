@@ -9,14 +9,23 @@ const CONFIG = {
   birthdayLabel: "1st Birthday",
   occasion: "Birthday & Christening",
   heroSubtitle: "Join us as we celebrate her first birthday and receive God's blessing through her Christening.",
-  // Baby photo shown under the angel wings. This is a TEST image (a pink placeholder).
+  // Baby photo shown in the round frame at the top.
   // To use a real photo, replace the whole value below with your photo as a data: image,
   // or set it to "" to hide the photo. (Photos from other websites are blocked by the page.)
+<<<<<<< HEAD
   photo: "image/1Y.jpg",
 
   // Where the face sits in the round hero photo: "x% y%". Lower y keeps faces from being cut off.
   photoPos: "53% 34%",
   photoZoom: 210,                     // zoom of the hero photo in % (100 = whole width). Original file is NOT cropped.
+=======
+  photo: "image/Jiana.jpg",
+
+  // Where the face sits in the round hero photo: "x% y%". The photo zooms in around this point.
+  photoPos: "50% 45%",
+  // How much to zoom into the photo: 1 = whole photo, 1.5 = closer, 2 = very close.
+  photoZoom: 1.7,
+>>>>>>> bfda6b18eae6f96d9db8b7ea02abffe3a83267c4
   // BACKGROUND SONG: plays when the envelope is tapped. Put your song in the "audio" folder
   // (next to this file) and write its file name here. Use "" to turn the music off.
   music: "audio/song.mp3",
