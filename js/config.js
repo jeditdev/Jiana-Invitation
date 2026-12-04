@@ -4,6 +4,8 @@ const CONFIG = {
   pageTitle: "Jiana Isobel's 1st Birthday & Christening",   // browser tab title
   coverTop: "You're Invited!",          // small line above the envelope
   coverHint: "Tap to Open",   // line under the envelope
+  guestParam: "to",                  // personal links: yoursite.com/?to=Tita+Maria  ->  "Dear Tita Maria,"
+  guestGreeting: "Dear {name},",      // {name} is replaced by the guest's name
   heroKicker: "Our Little Daisy is Turning",
   heroNumber: "ONE",
   birthdayLabel: "1st Birthday",
@@ -63,11 +65,11 @@ const CONFIG = {
   dressTheme: "Sunday Best / Pastel Colors",
   dressNote: "Soft white, pink and yellow would look lovely in our photos.",
   dressColors: [
-    { name: "Butter",   hex: "#fff0a6" },
-    { name: "Blush",    hex: "#ffd6e5" },
-    { name: "Rose",     hex: "#f6a5c0" },
-    { name: "Cream",    hex: "#fff6dc" },
-    { name: "White",    hex: "#ffffff" }
+    { name: "Butter", hex: "#fff0a6" },
+    { name: "Blush", hex: "#ffd6e5" },
+    { name: "Rose", hex: "#f6a5c0" },
+    { name: "Cream", hex: "#fff6dc" },
+    { name: "White", hex: "#ffffff" }
   ],
 
   galleryEyebrow: "Our little daisy",

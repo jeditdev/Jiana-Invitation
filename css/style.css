@@ -2908,3 +2908,17 @@ symbol {
   cursor: default;
   pointer-events: none;
 }
+
+/* ===== Personal guest greeting on the cover ("Dear Tita Maria,") ===== */
+.cover-to {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 6.5vw, 2.1rem);
+  line-height: 1.1;
+  color: #6b5a45;
+  text-align: center;
+  max-width: 88vw;
+  overflow-wrap: anywhere;
+  margin: 0 0 -.4rem;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .9)
+}
