@@ -34,7 +34,7 @@ const CONFIG = {
 
   // Reception
   receptionTime: "12:00 PM",
-  receptionVenue: "Dimaano Residence",
+  receptionVenue: "Dimaano's Residence",
   receptionAddress: "Sitio Bulalacao Balele Tanauan City, Batangas",
   receptionPin: "14.056282,121.092946",   // exact pin for Dimaano Residence                   // same idea as churchPin; a pin is more reliable for a house address
 
