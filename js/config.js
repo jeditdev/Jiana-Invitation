@@ -65,11 +65,11 @@ const CONFIG = {
   dressTheme: "Sunday Best / Pastel Colors",
   dressNote: "Soft white, pink and yellow would look lovely in our photos.",
   dressColors: [
-    { name: "Butter", hex: "#fff0a6" },
-    { name: "Blush", hex: "#ffd6e5" },
-    { name: "Rose", hex: "#f6a5c0" },
-    { name: "Cream", hex: "#fff6dc" },
-    { name: "White", hex: "#ffffff" }
+    { name: "Butter",   hex: "#fff0a6" },
+    { name: "Blush",    hex: "#ffd6e5" },
+    { name: "Rose",     hex: "#f6a5c0" },
+    { name: "Cream",    hex: "#fff6dc" },
+    { name: "White",    hex: "#ffffff" }
   ],
 
   galleryEyebrow: "Our little daisy",
@@ -81,6 +81,7 @@ const CONFIG = {
     // caption = the name shown under the picture. Change the text between the quotes.
     { src: "image/NB.jpg", caption: "Newborn" },
     { src: "image/3Ms.jpg", caption: "3 months" },
+    { src: "image/5M.jpg", caption: "5 months" },
     { src: "image/6M.jpg", caption: "6 months" },
     { src: "image/9M.jpg", caption: "9 months" },
     { src: "image/1Y.jpg", caption: "One year" }
